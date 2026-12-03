@@ -39,7 +39,7 @@ const articleSchema = {
 };
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} ogType="article">
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
   <Container class="pt-32 pb-24 sm:pt-40">
     <article class="mx-auto max-w-2xl">

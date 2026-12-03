@@ -38,7 +38,7 @@ const pilot = [
   "Response times measured before and after, in a monthly report",
 ];
 
-export const trades: Record<string, Trade> = {
+export const trades = {
   roofing: {
     slug: "roofing",
     label: "Roofing",
@@ -114,6 +114,11 @@ export const trades: Record<string, Trade> = {
     pilot,
     pilotTiming: "this quarter",
   },
-};
+} satisfies Record<string, Trade>;
 
-export const tradeList = Object.values(trades);
+export type TradeSlug = keyof typeof trades;
+
+/** Every trade slug, as a non-empty tuple so it can feed z.enum(). */
+export const tradeSlugs = Object.keys(trades) as [TradeSlug, ...TradeSlug[]];
+
+export const tradeList: Trade[] = Object.values(trades);

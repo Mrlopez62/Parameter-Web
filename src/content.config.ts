@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { tradeSlugs } from "./data/trades";
 
 // Practical guides at /guides/<slug>/. Each answers one question a small-business
 // owner might search for. Write from experience; don't cite numbers we can't source.
@@ -13,7 +14,7 @@ const guides = defineCollection({
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     /** Trade landing page to point readers to at the end, e.g. "roofing". */
-    trade: z.enum(["roofing", "hvac", "plumbing"]).optional(),
+    trade: z.enum(tradeSlugs).optional(),
     draft: z.boolean().default(false),
   }),
 });

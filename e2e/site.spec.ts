@@ -69,8 +69,10 @@ test.describe("home page", () => {
       name: "Parameter",
       email: "hello@parameter.digital",
     });
-    const faqLd = JSON.parse((await page.locator('script[type="application/ld+json"]').nth(1).textContent())!);
-    expect(faqLd["@type"]).toBe("FAQPage");
+    const schemas = await page
+      .locator('script[type="application/ld+json"]')
+      .evaluateAll((els) => els.map((el) => JSON.parse(el.textContent ?? "{}")));
+    const faqLd = schemas.find((s) => s["@type"] === "FAQPage");
     expect(faqLd.mainEntity[0]).toMatchObject({ "@type": "Question", name: "Do I need to be technical?" });
   });
 });
