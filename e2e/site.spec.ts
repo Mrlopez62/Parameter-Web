@@ -63,12 +63,17 @@ test.describe("home page", () => {
       "content",
       "https://parameter.digital/og.png",
     );
-    const jsonLd = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+    const jsonLd = JSON.parse((await page.locator('script[type="application/ld+json"]').first().textContent())!);
     expect(jsonLd).toMatchObject({
       "@type": "ProfessionalService",
       name: "Parameter",
       email: "hello@parameter.digital",
     });
+    const schemas = await page
+      .locator('script[type="application/ld+json"]')
+      .evaluateAll((els) => els.map((el) => JSON.parse(el.textContent ?? "{}")));
+    const faqLd = schemas.find((s) => s["@type"] === "FAQPage");
+    expect(faqLd.mainEntity[0]).toMatchObject({ "@type": "Question", name: "Do I need to be technical?" });
   });
 });
 
@@ -103,13 +108,26 @@ test.describe("other pages", () => {
     const sitemap = await (await request.get("/sitemap-0.xml")).text();
     expect(sitemap).toContain("<loc>https://parameter.digital/</loc>");
     expect(sitemap).toContain("<loc>https://parameter.digital/privacy/</loc>");
-    expect(sitemap).toContain("<loc>https://parameter.digital/roofing/</loc>");
+    for (const path of ["roofing", "hvac", "plumbing", "guides", "guides/how-fast-should-you-respond-to-a-lead"]) {
+      expect(sitemap).toContain(`<loc>https://parameter.digital/${path}/</loc>`);
+    }
     expect(sitemap).not.toContain("404");
   });
 });
 
 test.describe("accessibility (axe, WCAG 2.1 AA)", () => {
-  for (const path of ["/", "/privacy/", "/demo/", "/roofing/", "/stats/", "/this-page-does-not-exist"]) {
+  for (const path of [
+    "/",
+    "/privacy/",
+    "/demo/",
+    "/roofing/",
+    "/hvac/",
+    "/plumbing/",
+    "/guides/",
+    "/guides/how-fast-should-you-respond-to-a-lead/",
+    "/stats/",
+    "/this-page-does-not-exist",
+  ]) {
     test(`${path} has no detectable violations`, async ({ page }) => {
       // Reduced motion renders every animated element in its final state.
       await page.emulateMedia({ reducedMotion: "reduce" });

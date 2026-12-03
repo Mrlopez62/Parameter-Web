@@ -1,13 +1,14 @@
 ---
 import Logo from "./Logo.astro";
 import { navLinks, site } from "../data/site";
+import { tradeList } from "../data/trades";
 import Container from "./Container.astro";
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="border-t border-line">
-  <Container class="grid gap-10 py-14 md:grid-cols-[1.5fr_1fr_1fr]">
+  <Container class="grid gap-10 py-14 sm:grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
     <div class="max-w-sm">
       <Logo class="text-[24px]" label={site.name} />
       <p class="mt-4 text-sm leading-relaxed text-muted">
@@ -25,6 +26,24 @@ const year = new Date().getFullYear();
             </a>
           </li>
         ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="font-mono text-xs tracking-[0.04em] text-subtle uppercase">Industries</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {tradeList.map((trade) => (
+          <li>
+            <a href={`/${trade.slug}/`} class="text-muted hover:text-fg">
+              {trade.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="/guides/" class="text-muted hover:text-fg">
+            Guides
+          </a>
+        </li>
       </ul>
     </div>
 

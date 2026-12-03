@@ -1,0 +1,41 @@
+---
+import Container from "../../components/Container.astro";
+import { formatDate, getGuides } from "../../lib/guides";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const guides = await getGuides();
+---
+
+<BaseLayout
+  title="Guides for trade businesses"
+  description="Practical guides on lead response, follow-ups, and automation for roofing, HVAC, and plumbing businesses. No jargon, no hype."
+>
+  <Container class="pt-32 pb-24 sm:pt-40">
+    <div class="max-w-2xl">
+      <p class="font-mono text-xs tracking-[0.04em] text-brand-soft uppercase">Guides</p>
+      <h1 class="mt-4 text-4xl font-semibold sm:text-5xl">Practical answers for busy trade offices.</h1>
+      <p class="mt-5 text-lg leading-relaxed text-muted">
+        How to reply faster, follow up reliably, and automate the routine parts of running a service business, using the
+        tools you already have.
+      </p>
+    </div>
+
+    <ul class="mt-14 grid gap-4 md:grid-cols-2">
+      {guides.map((guide) => (
+        <li>
+          <a
+            href={`/guides/${guide.id}/`}
+            class="flex h-full flex-col rounded-2xl bg-surface p-6 ring-1 ring-line transition hover:bg-surface-2 hover:ring-brand/50"
+          >
+            <time datetime={guide.data.published.toISOString()} class="font-mono text-xs text-subtle">
+              {formatDate(guide.data.published)}
+            </time>
+            <h2 class="mt-3 text-xl font-semibold">{guide.data.title}</h2>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{guide.data.description}</p>
+            <span class="mt-auto pt-5 text-sm text-brand-soft">Read the guide →</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</BaseLayout>

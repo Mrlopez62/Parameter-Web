@@ -11,9 +11,11 @@ interface Props {
   noindex?: boolean;
   /** Count page views for this page (off for the private stats page). */
   analytics?: boolean;
+  /** Open Graph type: "article" for guides, "website" everywhere else. */
+  ogType?: "website" | "article";
 }
 
-const { title, description = site.description, noindex = false, analytics = true } = Astro.props;
+const { title, description = site.description, noindex = false, analytics = true, ogType = "website" } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | Practical automation for small businesses`;
 const canonical = new URL(Astro.url.pathname, site.url);
 const ogImage = new URL("/og.png", site.url);
@@ -51,7 +53,7 @@ const organization = {
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />

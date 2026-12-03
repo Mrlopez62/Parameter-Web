@@ -30,8 +30,20 @@ const faqs = [
     a: "You own the accounts and the automations, and every pilot includes a written plan for switching it off. You're never locked in.",
   },
 ];
+
+// FAQPage structured data, so search engines can show these answers directly.
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
 ---
 
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 <section id="faq" class="scroll-mt-20 py-24 sm:py-32">
   <Container class="grid gap-14 lg:grid-cols-[1fr_1.5fr]">
     <div>
