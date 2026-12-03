@@ -1,0 +1,141 @@
+---
+import { render } from "astro:content";
+import Button from "../../components/Button.astro";
+import Container from "../../components/Container.astro";
+import { site } from "../../data/site";
+import { trades } from "../../data/trades";
+import { formatDate, getGuides } from "../../lib/guides";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const guides = await getGuides();
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const { Content } = await render(guide);
+const { title, description, published, updated } = guide.data;
+const trade = guide.data.trade ? trades[guide.data.trade] : undefined;
+const url = new URL(`/guides/${guide.id}/`, site.url).href;
+
+const others = (await getGuides()).filter((g) => g.id !== guide.id).slice(0, 2);
+
+// Article structured data, so search engines know who wrote this and when.
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  datePublished: published.toISOString(),
+  dateModified: (updated ?? published).toISOString(),
+  mainEntityOfPage: url,
+  image: new URL("/og.png", site.url).href,
+  author: { "@type": "Person", name: site.founder },
+  publisher: {
+    "@type": "Organization",
+    name: site.name,
+    logo: { "@type": "ImageObject", url: new URL("/icon-512.png", site.url).href },
+  },
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <Container class="pt-32 pb-24 sm:pt-40">
+    <article class="mx-auto max-w-2xl">
+      <a href="/guides/" class="font-mono text-xs tracking-[0.04em] text-brand-soft uppercase hover:text-fg">
+        ← Guides
+      </a>
+      <h1 class="mt-4 text-4xl font-semibold sm:text-5xl">{title}</h1>
+      <p class="mt-4 text-sm text-subtle">
+        By {site.founder} · <time datetime={published.toISOString()}>{formatDate(published)}</time>
+        {updated && (
+          <>
+            {" "}
+            · Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+          </>
+        )}
+      </p>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      <aside class="mt-16 rounded-2xl bg-brand/10 p-8 ring-1 ring-brand/50">
+        <p class="font-mono text-xs text-brand-soft">Want this set up for you?</p>
+        <h2 class="mt-3 text-2xl font-semibold">
+          {trade ? `Instant lead response for ${trade.audience}` : "Practical automation, built around your tools"}
+        </h2>
+        <p class="mt-3 text-sm text-muted">
+          {site.name} designs and builds the workflow in your existing tools, with your team in control. Based in{" "}
+          {site.serviceArea}.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <Button href={site.bookingHref}>Book a free discovery call</Button>
+          {trade && (
+            <Button href={`/${trade.slug}/`} variant="secondary">
+              How it works for {trade.audience}
+            </Button>
+          )}
+        </div>
+      </aside>
+
+      {others.length > 0 && (
+        <nav aria-label="More guides" class="mt-16">
+          <h2 class="font-mono text-xs tracking-[0.04em] text-subtle uppercase">More guides</h2>
+          <ul class="mt-4 space-y-3">
+            {others.map((g) => (
+              <li>
+                <a href={`/guides/${g.id}/`} class="text-brand-soft underline-offset-4 hover:underline">
+                  {g.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </article>
+  </Container>
+</BaseLayout>
+
+<style>
+  @reference "../../styles/global.css";
+
+  /* Markdown output isn't part of this component's scope, hence :global. */
+  .prose :global(:where(p, ul, ol, blockquote, table)) {
+    @apply mt-5 leading-relaxed text-muted;
+  }
+  .prose :global(h2) {
+    @apply mt-12 text-2xl font-semibold text-fg;
+  }
+  .prose :global(h3) {
+    @apply mt-8 text-xl font-semibold text-fg;
+  }
+  .prose :global(ul) {
+    @apply list-disc space-y-2 pl-5 marker:text-brand;
+  }
+  .prose :global(ol) {
+    @apply list-decimal space-y-2 pl-5 marker:text-brand-soft;
+  }
+  .prose :global(strong) {
+    @apply font-medium text-fg;
+  }
+  .prose :global(a) {
+    @apply text-brand-soft underline decoration-brand-soft/40 underline-offset-4 hover:decoration-brand-soft;
+  }
+  .prose :global(blockquote) {
+    @apply rounded-xl bg-surface p-5 text-fg ring-1 ring-line;
+  }
+  .prose :global(blockquote p) {
+    @apply mt-0;
+  }
+  .prose :global(table) {
+    @apply block w-full overflow-x-auto text-sm;
+  }
+  .prose :global(:where(th, td)) {
+    @apply border-b border-line px-3 py-2 text-left align-top;
+  }
+  .prose :global(th) {
+    @apply font-medium text-fg;
+  }
+</style>
