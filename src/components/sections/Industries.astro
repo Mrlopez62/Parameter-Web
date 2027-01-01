@@ -1,0 +1,37 @@
+---
+import { site } from "../../data/site";
+import { tradeList } from "../../data/trades";
+import Container from "../Container.astro";
+import GuideLinks from "../GuideLinks.astro";
+import SectionHeader from "../SectionHeader.astro";
+---
+
+<section id="who-we-help" class="scroll-mt-20 py-24 sm:py-32">
+  <Container>
+    <SectionHeader
+      eyebrow="Who we help"
+      title={`Lead follow-up for ${site.serviceArea} contractors.`}
+      intro="We work with small businesses of all kinds. For the trades, we start where jobs are won or lost: the time between a new lead and a booked visit."
+    />
+
+    <ul class="mt-14 grid gap-4 md:grid-cols-3" data-reveal>
+      {tradeList.map((trade) => (
+        <li>
+          <a
+            href={`/${trade.slug}/`}
+            class="flex h-full flex-col rounded-2xl bg-surface p-6 ring-1 ring-line transition hover:bg-surface-2 hover:ring-brand/50 sm:p-8"
+          >
+            <h3 class="text-xl font-semibold">{trade.label}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{trade.summary}</p>
+            <span class="mt-auto pt-5 text-sm text-brand-soft">Automation for {trade.audience} →</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-14" data-reveal>
+      <p class="mb-5 text-muted">Prefer to try it yourself first? Start with a practical guide.</p>
+      <GuideLinks />
+    </div>
+  </Container>
+</section>

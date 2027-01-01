@@ -16,7 +16,7 @@ async function fillDetails(page: Page) {
   await page.getByLabel("Name", { exact: true }).fill("Sam Test");
   await page.getByLabel("Email").fill("sam@example.com");
   await page.getByLabel("Business name").fill("Sam's Roofing");
-  await page.getByLabel("What would you like to automate?").fill("Copying web enquiries into our CRM.");
+  await page.getByLabel("What would you like to automate?").fill("Copying web inquiries into our CRM.");
 }
 
 async function pickTuesday10am(page: Page) {

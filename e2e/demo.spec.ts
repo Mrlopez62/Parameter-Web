@@ -21,7 +21,7 @@ test.describe("speed-to-lead demo", () => {
     await page.goto("/demo/?company=Smith%20Roofing");
     await expect(page.getByLabel("Roofing company (yours, if you like)")).toHaveValue("Smith Roofing");
     await page.getByRole("button", { name: "Active leak" }).click();
-    await page.getByRole("button", { name: "Send enquiry" }).click();
+    await page.getByRole("button", { name: "Send inquiry" }).click();
 
     await expect(page.locator("[data-reply]")).toContainText("Hi Dana, thanks for contacting Smith Roofing.");
     await expect(page.locator("[data-reply]")).toContainText("within 15 minutes");
@@ -38,7 +38,7 @@ test.describe("speed-to-lead demo", () => {
     await page.route(isTriage, (route) => route.fulfill({ status: 500 }));
     await page.goto("/demo/");
     await page.getByRole("button", { name: "Replacement quote" }).click();
-    await page.getByRole("button", { name: "Send enquiry" }).click();
+    await page.getByRole("button", { name: "Send inquiry" }).click();
 
     await expect(page.locator("[data-reply]")).toContainText("thanks for contacting Your Roofing Co.");
     await expect(page.locator("[data-priority]")).toHaveText("Normal");

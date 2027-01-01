@@ -71,7 +71,7 @@ The email field is checked live, in three layers (`src/scripts/email-verify.ts`)
    only on blur/submit, is cached per address, and is rate-limited per visitor.
 
 Only a definite "can't receive mail", "throwaway", or "mailbox doesn't exist" blocks the form. Anything uncertain, and
-any error or exhausted quota, lets the enquiry through. Neither function runs under `astro dev`/`astro preview`; the
+any error or exhausted quota, lets the inquiry through. Neither function runs under `astro dev`/`astro preview`; the
 form then skips those checks.
 
 In `npm run dev`, submissions are not sent anywhere; the form skips straight to the success screen so the flow can be tested locally.

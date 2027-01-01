@@ -45,7 +45,7 @@ export function confirmationEmail(req: DiscoveryRequest, founder: string): Email
       "",
       "I'll confirm that time (or suggest another) by email today if it's a business day, otherwise the next one, with a video link.",
       "",
-      "Before we talk, it helps to think of the last few enquiries or jobs where something slowed down: who handled it, what tools were involved, and where it waited.",
+      "Before we talk, it helps to think of the last few inquiries or jobs where something slowed down: who handled it, what tools were involved, and where it waited.",
       "",
       "If anything's urgent, just reply to this email.",
       "",

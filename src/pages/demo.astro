@@ -4,7 +4,7 @@ import Container from "../components/Container.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { DEFAULT_COMPANY, LIMITS, SERVICES } from "../lib/lead-triage";
 
-// Sample enquiries, so a prospect on a call can run the demo in one click.
+// Sample inquiries, so a prospect on a call can run the demo in one click.
 const samples = [
   {
     label: "Active leak",
@@ -41,7 +41,7 @@ const label = "mb-2 block text-sm text-muted";
 
 <BaseLayout
   title="Live demo: instant lead response for roofers"
-  description="Submit a sample roofing enquiry and see what the homeowner and your office get within seconds: an instant reply, a triaged alert, and follow-ups until it's booked."
+  description="Send a sample roofing lead and see what happens in seconds: an instant reply, a clear alert for your office, and follow-ups until it's booked."
 >
   <section class="relative overflow-hidden pt-32 pb-24 sm:pt-40">
     <div class="glow absolute inset-0 -z-10" aria-hidden="true"></div>
@@ -54,16 +54,16 @@ const label = "mb-2 block text-sm text-muted";
           What happens <span class="text-brand-soft">60 seconds</span> after a homeowner reaches out?
         </h1>
         <p class="mt-6 text-lg leading-relaxed text-muted">
-          Play the homeowner. Send a sample enquiry and see what they get back, what your office sees, and what happens
+          Play the homeowner. Send a sample inquiry and see what they get back, what your office sees, and what happens
           if nobody books it. Nothing is sent to anyone; this runs on this page.
         </p>
       </div>
 
       <div class="mt-14 grid gap-6 lg:grid-cols-2">
         <div class="rounded-2xl bg-surface p-6 ring-1 ring-line sm:p-8">
-          <h2 class="text-xl font-semibold">1. The homeowner's enquiry</h2>
+          <h2 class="text-xl font-semibold">1. The homeowner's inquiry</h2>
 
-          <div class="mt-5 flex flex-wrap gap-2" role="group" aria-label="Fill in a sample enquiry">
+          <div class="mt-5 flex flex-wrap gap-2" role="group" aria-label="Fill in a sample inquiry">
             {samples.map((s, i) => (
               <button
                 type="button"
@@ -137,7 +137,7 @@ const label = "mb-2 block text-sm text-muted";
               type="submit"
               class="rounded-full bg-brand px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-brand-hover disabled:opacity-60"
             >
-              Send enquiry
+              Send inquiry
             </button>
           </form>
         </div>
@@ -152,7 +152,7 @@ const label = "mb-2 block text-sm text-muted";
               A message your team approved in advance. No AI writes to your customers.
             </p>
             <p class="mt-5 rounded-2xl rounded-bl-sm bg-brand/15 p-4 text-sm leading-relaxed text-fg" data-reply>
-              Send an enquiry to see it.
+              Send an inquiry to see it.
             </p>
           </div>
 
@@ -177,14 +177,14 @@ const label = "mb-2 block text-sm text-muted";
               </div>
             </div>
             <p class="mt-5 text-sm text-muted" data-alert-empty>
-              Send an enquiry to see it.
+              Send an inquiry to see it.
             </p>
           </div>
 
           <div class="rounded-2xl bg-surface p-6 ring-1 ring-line sm:p-8" data-step="followup">
             <h2 class="text-xl font-semibold">4. If nobody books it</h2>
             <ol class="mt-5 space-y-3 text-sm" data-followups>
-              <li class="text-muted">Send an enquiry to see it.</li>
+              <li class="text-muted">Send an inquiry to see it.</li>
             </ol>
           </div>
         </div>
@@ -282,7 +282,7 @@ const label = "mb-2 block text-sm text-muted";
     $("[data-reply]").textContent = acknowledgment(lead, quick.priority);
     $("[data-reply-time]").textContent = `sent in ${((performance.now() - started) / 1000).toFixed(1)}s`;
 
-    $("[data-alert-empty]").textContent = "Summarising the enquiry…";
+    $("[data-alert-empty]").textContent = "Summarizing the inquiry…";
     $("[data-alert-empty]").classList.remove("hidden");
     $("[data-alert]").classList.add("hidden");
 

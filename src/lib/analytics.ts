@@ -1,6 +1,6 @@
 /*
  * First-party, cookieless analytics: what the tracker sends, what the track
- * function stores, and how the stats function summarises it.
+ * function stores, and how the stats function summarizes it.
  *
  * Privacy by construction: an event is a type, a page path, the referring site's
  * hostname, and the ?company= / utm_source values from Parameter's own links.

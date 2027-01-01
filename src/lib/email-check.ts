@@ -43,7 +43,7 @@ const COMMON_DOMAINS = [
   "proton.me",
   "protonmail.com",
   // Real providers that are a letter or two away from the big ones (mail.com vs
-  // gmail.com): listed so they're recognised instead of "corrected".
+  // gmail.com): listed so they're recognized instead of "corrected".
   "mail.com",
   "email.com",
   "ymail.com",

@@ -1,6 +1,7 @@
 ---
 import Button from "./Button.astro";
 import Container from "./Container.astro";
+import GuideLinks from "./GuideLinks.astro";
 import SectionHeader from "./SectionHeader.astro";
 import Contact from "./sections/Contact.astro";
 import Founder from "./sections/Founder.astro";
@@ -8,6 +9,7 @@ import Workflow from "./sections/Workflow.astro";
 import { site } from "../data/site";
 import type { Trade } from "../data/trades";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { breadcrumbSchema, serviceSchema } from "../lib/schema";
 
 // Shared layout for the trade landing pages. Copy lives in src/data/trades.ts.
 interface Props {
@@ -16,9 +18,13 @@ interface Props {
 
 const { trade } = Astro.props;
 const [before, highlight, after] = trade.headline;
+const schemas = [serviceSchema(trade), breadcrumbSchema([{ name: trade.label, path: `/${trade.slug}/` }])];
 ---
 
 <BaseLayout title={trade.title} description={trade.description}>
+  {schemas.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))}
   <section class="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
     <div class="glow absolute inset-0 -z-10" aria-hidden="true"></div>
     <div class="grid-bg absolute inset-0 -z-10" aria-hidden="true"></div>
@@ -47,7 +53,7 @@ const [before, highlight, after] = trade.headline;
       <SectionHeader
         eyebrow="Sound familiar?"
         title={trade.questionsTitle}
-        intro="If any of these make you pause, there's probably revenue leaking between the first enquiry and the booked visit."
+        intro="If any of these make you pause, there's probably revenue leaking between the first inquiry and the booked visit."
       />
       <ol class="space-y-4" data-reveal>
         {trade.questions.map((q, i) => (
@@ -96,6 +102,15 @@ const [before, highlight, after] = trade.headline;
           You own the accounts, and every pilot includes a written plan for switching it off.
         </p>
       </article>
+    </Container>
+  </section>
+
+  <section class="pb-24 sm:pb-32">
+    <Container>
+      <SectionHeader eyebrow="Guides" title={`Practical guides for ${trade.audience}.`} />
+      <div class="mt-10" data-reveal>
+        <GuideLinks trade={trade.slug} />
+      </div>
     </Container>
   </section>
 

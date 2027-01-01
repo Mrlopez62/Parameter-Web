@@ -1,5 +1,6 @@
 ---
 title: "How to automate estimate follow-ups without buying a new CRM"
+seoTitle: "How to automate estimate follow-ups"
 description: "A simple follow-up sequence for contractors that send quotes and never hear back, built on the email, calendar and spreadsheet you already use."
 published: 2026-12-02
 trade: plumbing

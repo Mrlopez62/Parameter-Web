@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import { site } from "../data/site";
+import { organizationId } from "../lib/schema";
 
 interface Props {
   title?: string;
@@ -16,7 +17,7 @@ interface Props {
 }
 
 const { title, description = site.description, noindex = false, analytics = true, ogType = "website" } = Astro.props;
-const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | Practical automation for small businesses`;
+const pageTitle = title ? `${title} | ${site.name}` : `Small business automation in ${site.serviceArea} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, site.url);
 const ogImage = new URL("/og.png", site.url);
 
@@ -24,6 +25,7 @@ const ogImage = new URL("/og.png", site.url);
 const organization = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": organizationId,
   name: site.name,
   url: site.url,
   logo: new URL("/icon-512.png", site.url).href,
