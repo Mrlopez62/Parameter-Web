@@ -1,5 +1,9 @@
 import { site } from "./site";
 
+/** Every trade slug, as a tuple so it can feed z.enum(). */
+export const tradeSlugs = ["roofing", "hvac", "plumbing"] as const;
+export type TradeSlug = (typeof tradeSlugs)[number];
+
 /**
  * Copy for the trade landing pages (/roofing/, /hvac/, /plumbing/).
  *
@@ -9,7 +13,7 @@ import { site } from "./site";
  */
 export interface Trade {
   /** URL path segment, also the Contact form's `source`. */
-  slug: string;
+  slug: TradeSlug;
   /** Short name for links, e.g. "HVAC". */
   label: string;
   /** Plural noun for the audience, e.g. "roofing contractors". */
@@ -17,6 +21,8 @@ export interface Trade {
   /** Page <title> (without the site name). */
   title: string;
   description: string;
+  /** One or two sentences for the card on the home page. */
+  summary: string;
   /** Hero headline, split around the highlighted word. */
   headline: [before: string, highlight: string, after: string];
   intro: string;
@@ -34,7 +40,7 @@ const pilot = [
   "Your website form, inbox, and missed calls feed one list",
   "An instant reply you've approved, day or night",
   "A short summary and suggested priority for your office",
-  "Reminders until every enquiry has a next step",
+  "Reminders until every inquiry has a next step",
   "Response times measured before and after, in a monthly report",
 ];
 
@@ -43,11 +49,13 @@ export const trades = {
     slug: "roofing",
     label: "Roofing",
     audience: "roofing contractors",
-    title: "Instant lead response for roofing contractors",
-    description: `Every roofing enquiry gets an instant reply and a next step, even after hours. Set up in your existing tools by a ${site.serviceArea} engineer, with your team in control.`,
+    title: "Roofing lead follow-up automation in Dallas",
+    description: `Every roofing lead gets an instant reply and follow-up until it's booked, even after hours. Built around your existing tools in ${site.serviceArea}.`,
+    summary:
+      "Reply to every leak, storm, and replacement lead in seconds, even when hail season has the phones ringing nonstop.",
     headline: ["Every roofing lead gets a reply in ", "seconds", ", not tomorrow morning."],
     intro:
-      "Homeowners with a leak call the next roofer on the list. We connect your website, inbox, and phone so every enquiry gets an instant reply, your office gets a clear summary, and nothing sits without a next step.",
+      "Homeowners with a leak call the next roofer on the list. We connect your website, inbox, and phone so every inquiry gets an instant reply, your office gets a clear summary, and nothing sits without a next step.",
     demoLabel: "Try the 60-second demo",
     questionsTitle: "Questions most roofing offices can't answer off the top of their head.",
     questions: [
@@ -68,11 +76,13 @@ export const trades = {
     slug: "hvac",
     label: "HVAC",
     audience: "HVAC contractors",
-    title: "Instant lead response for HVAC contractors",
-    description: `Every heating and cooling enquiry gets an instant reply and a next step, even after hours. Set up in your existing tools by a ${site.serviceArea} engineer, with your team in control.`,
+    title: "HVAC lead follow-up automation in Dallas",
+    description: `Every HVAC lead gets an instant reply and follow-up until it's booked, even after hours. Built around your existing tools in ${site.serviceArea}.`,
+    summary:
+      "Reply to no-cool and no-heat requests in seconds, day or night, with reminders until every one has a next step.",
     headline: ["When the AC quits at 9pm, your reply goes out in ", "seconds", "."],
     intro:
-      "A homeowner with no cooling calls every HVAC company until someone answers. We connect your website, inbox, and phone so every enquiry gets an instant reply, your dispatcher gets a clear summary, and nothing sits without a next step.",
+      "A homeowner with no cooling calls every HVAC company until someone answers. We connect your website, inbox, and phone so every inquiry gets an instant reply, your dispatcher gets a clear summary, and nothing sits without a next step.",
     demoLabel: "See the demo (roofing example)",
     questionsTitle: "Questions most HVAC offices can't answer off the top of their head.",
     questions: [
@@ -93,11 +103,13 @@ export const trades = {
     slug: "plumbing",
     label: "Plumbing",
     audience: "plumbing contractors",
-    title: "Instant lead response for plumbing contractors",
-    description: `Every plumbing enquiry gets an instant reply and a next step, even after hours. Set up in your existing tools by a ${site.serviceArea} engineer, with your team in control.`,
+    title: "Plumbing lead follow-up automation in Dallas",
+    description: `Every plumbing lead gets an instant reply and follow-up until it's booked, even after hours. Built around your existing tools in ${site.serviceArea}.`,
+    summary:
+      "Reply to after-hours emergencies and missed calls in seconds, and keep every request on one list until it has a next step.",
     headline: ["Burst pipe at midnight? Your reply goes out in ", "seconds", "."],
     intro:
-      "Someone with water on the floor books whoever responds first. We connect your website, inbox, and phone so every enquiry gets an instant reply, your office gets a clear summary, and nothing sits without a next step.",
+      "Someone with water on the floor books whoever responds first. We connect your website, inbox, and phone so every inquiry gets an instant reply, your office gets a clear summary, and nothing sits without a next step.",
     demoLabel: "See the demo (roofing example)",
     questionsTitle: "Questions most plumbing offices can't answer off the top of their head.",
     questions: [
@@ -114,11 +126,6 @@ export const trades = {
     pilot,
     pilotTiming: "this quarter",
   },
-} satisfies Record<string, Trade>;
-
-export type TradeSlug = keyof typeof trades;
-
-/** Every trade slug, as a non-empty tuple so it can feed z.enum(). */
-export const tradeSlugs = Object.keys(trades) as [TradeSlug, ...TradeSlug[]];
+} satisfies Record<TradeSlug, Trade>;
 
 export const tradeList: Trade[] = Object.values(trades);

@@ -1,4 +1,4 @@
-// Summarised analytics for the private /stats dashboard.
+// Summarized analytics for the private /stats dashboard.
 //
 // Inactive until STATS_PASSWORD is set in Netlify (Project configuration ->
 // Environment variables). The dashboard sends it as a Bearer token.

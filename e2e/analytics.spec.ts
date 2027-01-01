@@ -30,7 +30,7 @@ test.describe("tracker", () => {
     await page.goto("/demo/");
     await page.getByLabel("Roofing company (yours, if you like)").fill("Smith Roofing");
     await page.getByRole("button", { name: "Replacement quote" }).click();
-    await page.getByRole("button", { name: "Send enquiry" }).click();
+    await page.getByRole("button", { name: "Send inquiry" }).click();
     await expect.poll(() => events.find((e) => e.type === "demo_run")).toMatchObject({ company: "Smith Roofing" });
   });
 

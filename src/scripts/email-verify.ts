@@ -8,7 +8,7 @@
  *     site has an API key configured (otherwise the endpoint answers "skipped").
  *
  * Fails open: if the check can't run (offline, timeout, local dev without the
- * function), the address is accepted so real enquiries are never blocked.
+ * function), the address is accepted so real inquiries are never blocked.
  */
 import { emailDomain, isEmailSyntaxValid, suggestEmail, type DomainStatus } from "../lib/email-check";
 

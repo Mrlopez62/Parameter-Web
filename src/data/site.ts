@@ -3,7 +3,7 @@ export const site = {
   url: "https://parameter.digital",
   email: "hello@parameter.digital",
   description:
-    "Parameter designs, builds, and supports practical automation for small businesses, with people in control at every step.",
+    "Practical automation for small businesses in Dallas–Fort Worth: lead follow-up, scheduling, and admin work, built around the tools you already use.",
   bookingHref: "/#contact",
   founder: "Joshua Lopez",
   serviceArea: "Dallas–Fort Worth",

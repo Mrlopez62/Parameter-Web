@@ -1,0 +1,28 @@
+---
+import type { TradeSlug } from "../data/trades";
+import { getGuides } from "../lib/guides";
+
+// Cards linking to up to three guides. Pass a trade to put its own guide first.
+interface Props {
+  trade?: TradeSlug;
+}
+
+const { trade } = Astro.props;
+/** 1 for the trade's own guide, 0 for the rest, so it sorts first. */
+const matchRank = (guideTrade?: TradeSlug) => Number(trade !== undefined && guideTrade === trade);
+const guides = (await getGuides()).sort((a, b) => matchRank(b.data.trade) - matchRank(a.data.trade)).slice(0, 3);
+---
+
+<ul class="grid gap-4 md:grid-cols-3">
+  {guides.map((guide) => (
+    <li>
+      <a
+        href={`/guides/${guide.id}/`}
+        class="flex h-full flex-col rounded-2xl bg-surface p-6 ring-1 ring-line transition hover:bg-surface-2 hover:ring-brand/50"
+      >
+        <h3 class="font-semibold">{guide.data.title}</h3>
+        <span class="mt-auto pt-5 text-sm text-brand-soft">Read the guide →</span>
+      </a>
+    </li>
+  ))}
+</ul>

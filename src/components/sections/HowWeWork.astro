@@ -6,8 +6,8 @@ import SectionHeader from "../SectionHeader.astro";
 const kw = (t: string) => `<span class="text-brand-soft">${t}</span>`;
 const fn = (t: string) => `<span class="text-fg">${t}</span>`;
 const rawLines = [
-  { code: `<span class="text-subtle">// Runs on every new enquiry</span>` },
-  { code: `${kw("const")} lead = ${kw("await")} intake.${fn("capture")}(enquiry)` },
+  { code: `<span class="text-subtle">// Runs on every new inquiry</span>` },
+  { code: `${kw("const")} lead = ${kw("await")} intake.${fn("capture")}(inquiry)` },
   { code: `${kw("await")} crm.${fn("upsert")}(lead)`, status: "✓ record updated", tone: "text-success" },
   {
     code: `${kw("const")} reply = ${kw("await")} drafts.${fn("reply")}(lead)`,

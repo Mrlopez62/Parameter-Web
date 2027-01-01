@@ -11,7 +11,7 @@ test.describe("home page", () => {
       "Automate the busywork. Keep the work that matters.",
     );
 
-    for (const id of ["services", "how-we-work", "work-with-us", "faq", "contact"]) {
+    for (const id of ["services", "who-we-help", "how-we-work", "work-with-us", "faq", "contact"]) {
       await expect(page.locator(`#${id}`), `#${id} exists`).toHaveCount(1);
     }
     expect(await page.evaluate(noHorizontalScroll)).toBe(true);
@@ -112,6 +112,32 @@ test.describe("other pages", () => {
       expect(sitemap).toContain(`<loc>https://parameter.digital/${path}/</loc>`);
     }
     expect(sitemap).not.toContain("404");
+    expect(sitemap).toMatch(/how-fast-should-you-respond-to-a-lead\/<\/loc><lastmod>\d{4}-\d{2}-\d{2}/);
+    const index = await (await request.get("/sitemap-index.xml")).text();
+    expect(index).toContain("<loc>https://parameter.digital/sitemap-0.xml</loc>");
+    expect(index).not.toContain("<lastmod>");
+  });
+
+  test("trade pages and guides are linked from the page body", async ({ page }) => {
+    await page.goto("/");
+    const home = page.locator("#who-we-help");
+    for (const path of ["/roofing/", "/hvac/", "/plumbing/", "/guides/missed-call-text-back-for-contractors/"]) {
+      await expect(home.locator(`a[href="${path}"]`)).toHaveCount(1);
+    }
+    await page.goto("/hvac/");
+    await expect(page.getByRole("main").locator('a[href^="/guides/"]').first()).toHaveAttribute(
+      "href",
+      "/guides/missed-call-text-back-for-contractors/",
+    );
+  });
+
+  test("titles and descriptions fit in search results", async ({ page }) => {
+    for (const path of ["/", "/demo/", "/roofing/", "/hvac/", "/plumbing/", "/guides/"]) {
+      await page.goto(path);
+      expect((await page.title()).length, `${path} title`).toBeLessThanOrEqual(60);
+      const description = await page.locator('meta[name="description"]').getAttribute("content");
+      expect(description!.length, `${path} description`).toBeLessThanOrEqual(160);
+    }
   });
 });
 

@@ -1,11 +1,12 @@
 ---
 title: "Missed-call text back for contractors: how it works and when to use it"
+seoTitle: "Missed-call text back for contractors"
 description: "What missed-call text back is, how to set it up for a roofing, HVAC or plumbing office, and the mistakes that make customers ignore it."
 published: 2026-12-02
 trade: hvac
 ---
 
-**Missed-call text back** sends an automatic text message to anyone whose call your business didn't answer. Instead of a caller hearing voicemail and dialling the next company, they get a message within seconds saying you saw the call and what happens next.
+**Missed-call text back** sends an automatic text message to anyone whose call your business didn't answer. Instead of a caller hearing voicemail and dialing the next company, they get a message within seconds saying you saw the call and what happens next.
 
 For trades where people call because something is broken right now, it's one of the simplest automations worth setting up.
 
@@ -39,7 +40,7 @@ What makes it work:
 
 ## Compliance basics
 
-In the US, texting rules (the TCPA and carrier registration such as 10DLC) apply to business messaging. A single reply to someone who just called you is generally treated differently from marketing texts, but you should still register your number with your provider, include your business name, and honour "STOP" replies. If you plan to send promotional texts later, get proper consent first. When in doubt, check with your provider or a lawyer.
+In the US, texting rules (the TCPA and carrier registration such as 10DLC) apply to business messaging. A single reply to someone who just called you is generally treated differently from marketing texts, but you should still register your number with your provider, include your business name, and honor "STOP" replies. If you plan to send promotional texts later, get proper consent first. When in doubt, check with your provider or a lawyer.
 
 ## Is it worth it?
 
