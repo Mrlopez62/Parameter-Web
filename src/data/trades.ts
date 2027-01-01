@@ -1,5 +1,9 @@
 import { site } from "./site";
 
+/** Every trade slug, as a tuple so it can feed z.enum(). */
+export const tradeSlugs = ["roofing", "hvac", "plumbing"] as const;
+export type TradeSlug = (typeof tradeSlugs)[number];
+
 /**
  * Copy for the trade landing pages (/roofing/, /hvac/, /plumbing/).
  *
@@ -9,7 +13,7 @@ import { site } from "./site";
  */
 export interface Trade {
   /** URL path segment, also the Contact form's `source`. */
-  slug: string;
+  slug: TradeSlug;
   /** Short name for links, e.g. "HVAC". */
   label: string;
   /** Plural noun for the audience, e.g. "roofing contractors". */
@@ -74,7 +78,8 @@ export const trades = {
     audience: "HVAC contractors",
     title: "HVAC lead follow-up automation in Dallas",
     description: `Every HVAC lead gets an instant reply and follow-up until it's booked, even after hours. Built around your existing tools in ${site.serviceArea}.`,
-    summary: "Answer no-cool and no-heat requests right away, and keep new-system quotes from going quiet.",
+    summary:
+      "Reply to no-cool and no-heat requests in seconds, day or night, with reminders until every one has a next step.",
     headline: ["When the AC quits at 9pm, your reply goes out in ", "seconds", "."],
     intro:
       "A homeowner with no cooling calls every HVAC company until someone answers. We connect your website, inbox, and phone so every inquiry gets an instant reply, your dispatcher gets a clear summary, and nothing sits without a next step.",
@@ -100,7 +105,8 @@ export const trades = {
     audience: "plumbing contractors",
     title: "Plumbing lead follow-up automation in Dallas",
     description: `Every plumbing lead gets an instant reply and follow-up until it's booked, even after hours. Built around your existing tools in ${site.serviceArea}.`,
-    summary: "Catch after-hours emergencies and missed calls, and follow up on every water heater and repair estimate.",
+    summary:
+      "Reply to after-hours emergencies and missed calls in seconds, and keep every request on one list until it has a next step.",
     headline: ["Burst pipe at midnight? Your reply goes out in ", "seconds", "."],
     intro:
       "Someone with water on the floor books whoever responds first. We connect your website, inbox, and phone so every inquiry gets an instant reply, your office gets a clear summary, and nothing sits without a next step.",
@@ -120,11 +126,6 @@ export const trades = {
     pilot,
     pilotTiming: "this quarter",
   },
-} satisfies Record<string, Trade>;
-
-export type TradeSlug = keyof typeof trades;
-
-/** Every trade slug, as a non-empty tuple so it can feed z.enum(). */
-export const tradeSlugs = Object.keys(trades) as [TradeSlug, ...TradeSlug[]];
+} satisfies Record<TradeSlug, Trade>;
 
 export const tradeList: Trade[] = Object.values(trades);

@@ -113,6 +113,9 @@ test.describe("other pages", () => {
     }
     expect(sitemap).not.toContain("404");
     expect(sitemap).toMatch(/how-fast-should-you-respond-to-a-lead\/<\/loc><lastmod>\d{4}-\d{2}-\d{2}/);
+    const index = await (await request.get("/sitemap-index.xml")).text();
+    expect(index).toContain("<loc>https://parameter.digital/sitemap-0.xml</loc>");
+    expect(index).not.toContain("<lastmod>");
   });
 
   test("trade pages and guides are linked from the page body", async ({ page }) => {

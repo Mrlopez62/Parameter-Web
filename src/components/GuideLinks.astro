@@ -1,14 +1,16 @@
 ---
+import type { TradeSlug } from "../data/trades";
 import { getGuides } from "../lib/guides";
 
 // Cards linking to up to three guides. Pass a trade to put its own guide first.
 interface Props {
-  trade?: string;
+  trade?: TradeSlug;
 }
 
 const { trade } = Astro.props;
-const isMatch = (guideTrade?: string) => Number(trade !== undefined && guideTrade === trade);
-const guides = (await getGuides()).sort((a, b) => isMatch(b.data.trade) - isMatch(a.data.trade)).slice(0, 3);
+/** 1 for the trade's own guide, 0 for the rest, so it sorts first. */
+const matchRank = (guideTrade?: TradeSlug) => Number(trade !== undefined && guideTrade === trade);
+const guides = (await getGuides()).sort((a, b) => matchRank(b.data.trade) - matchRank(a.data.trade)).slice(0, 3);
 ---
 
 <ul class="grid gap-4 md:grid-cols-3">

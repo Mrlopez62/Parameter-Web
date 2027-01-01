@@ -1,5 +1,5 @@
 // @ts-check
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 import { defineConfig } from "astro/config";
 
@@ -21,6 +21,21 @@ function guideLastmod(url) {
   return date && new Date(date).toISOString();
 }
 
+/**
+ * The sitemap plugin dates the index by its newest page. Only guides have dates, so
+ * that would say nothing changed when another page did. Must come after sitemap().
+ * @type {import("astro").AstroIntegration}
+ */
+const undatedSitemapIndex = {
+  name: "undated-sitemap-index",
+  hooks: {
+    "astro:build:done": ({ dir }) => {
+      const file = new URL("sitemap-index.xml", dir);
+      writeFileSync(file, readFileSync(file, "utf8").replace(/<lastmod>[^<]*<\/lastmod>/g, ""));
+    },
+  },
+};
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://parameter.digital",
@@ -33,5 +48,6 @@ export default defineConfig({
       filter: (page) => !page.endsWith("/404/") && !page.endsWith("/stats/"),
       serialize: (item) => ({ ...item, lastmod: guideLastmod(item.url) }),
     }),
+    undatedSitemapIndex,
   ],
 });
