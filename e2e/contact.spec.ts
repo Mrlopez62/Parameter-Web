@@ -16,7 +16,7 @@ async function fillDetails(page: Page) {
   await page.getByLabel("Name", { exact: true }).fill("Sam Test");
   await page.getByLabel("Email").fill("sam@example.com");
   await page.getByLabel("Business name").fill("Sam's Roofing");
-  await page.getByLabel("What would you like to automate?").fill("Copying web inquiries into our CRM.");
+  await page.getByLabel("Anything we should know?").fill("Copying web inquiries into our CRM.");
 }
 
 async function pickTuesday10am(page: Page) {
@@ -114,7 +114,7 @@ test.describe("discovery call form", () => {
     page.on("request", (req) => (posted ||= isFormPost(req)));
 
     await fillDetails(page);
-    await page.getByRole("button", { name: "Request discovery call" }).click();
+    await page.getByRole("button", { name: "Book a free 30-minute call" }).click();
 
     await expect(page.getByText("Please choose a date and time.")).toBeVisible();
     await expect(page.locator("#cf-when")).toBeFocused();
@@ -135,7 +135,7 @@ test.describe("discovery call form", () => {
 
     await fillDetails(page);
     await pickTuesday10am(page);
-    await page.getByRole("button", { name: "Request discovery call" }).click();
+    await page.getByRole("button", { name: "Book a free 30-minute call" }).click();
 
     // Payload: what Netlify emails to hello@.
     await expect(page.getByRole("heading", { name: "Request sent" })).toBeVisible();
@@ -181,10 +181,10 @@ test.describe("discovery call form", () => {
 
     await fillDetails(page);
     await pickTuesday10am(page);
-    await page.getByRole("button", { name: "Request discovery call" }).click();
+    await page.getByRole("button", { name: "Book a free 30-minute call" }).click();
 
     await expect(page.getByRole("alert")).toContainText("hello@parameter.digital");
-    await expect(page.getByRole("button", { name: "Request discovery call" })).toBeEnabled();
+    await expect(page.getByRole("button", { name: "Book a free 30-minute call" })).toBeEnabled();
     await expect(page.getByRole("heading", { name: "Request sent" })).toBeHidden();
   });
 });
@@ -235,7 +235,7 @@ test.describe("live email check", () => {
     await fillDetails(page);
     await page.getByLabel("Email").fill("sam@no-mail.example");
     await pickTuesday10am(page);
-    await page.getByRole("button", { name: "Request discovery call" }).click();
+    await page.getByRole("button", { name: "Book a free 30-minute call" }).click();
 
     await expect(page.locator("#cf-email-status")).toHaveText(
       "This email domain can't receive mail. Please check the address.",
@@ -294,7 +294,7 @@ test.describe("mailbox check (Abstract API, when configured)", () => {
     await fillDetails(page);
     await page.getByLabel("Email").fill("dummytest@gmail.com");
     await pickTuesday10am(page);
-    await page.getByRole("button", { name: "Request discovery call" }).click();
+    await page.getByRole("button", { name: "Book a free 30-minute call" }).click();
 
     await expect(page.locator("#cf-email-status")).toHaveText(
       "We couldn't find this mailbox. Please check the address.",
@@ -340,7 +340,7 @@ test.describe("visitor in another time zone", () => {
     await expect(page.locator("#cf-when")).toContainText("Tue, Oct 20 · 10:00 AM CT (8:00 AM your time)");
 
     await fillDetails(page);
-    await page.getByRole("button", { name: "Request discovery call" }).click();
+    await page.getByRole("button", { name: "Book a free 30-minute call" }).click();
     await expect(page.getByText("Tuesday, October 20 at 10:00 AM CT (8:00 AM PDT your time)")).toBeVisible();
 
     const data = new URLSearchParams(body);

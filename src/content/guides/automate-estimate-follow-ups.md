@@ -49,4 +49,4 @@ Automation should make sure the follow-up happens. Your team should decide what 
 
 Start with just the list and the day-2 email. Run it for a month and see how many estimates move from _sent_ to a decision. Then add the rest.
 
-If you'd rather have it set up for you, around the tools you already use, [book a free discovery call](/#contact). We'll tell you honestly whether it's worth automating.
+If you'd rather have it set up for you, around the tools you already use, [book a free 30-minute call](/#contact). We'll tell you honestly whether it's worth automating.
