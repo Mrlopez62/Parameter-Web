@@ -8,7 +8,7 @@ test.describe("home page", () => {
     await page.goto("/");
     await expect(page).toHaveTitle(/Parameter/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Automate the busywork. Keep the work that matters.",
+      "Every new lead gets a reply in seconds. Your team takes it from there.",
     );
 
     for (const id of ["services", "who-we-help", "how-we-work", "work-with-us", "faq", "contact"]) {
@@ -35,6 +35,40 @@ test.describe("home page", () => {
     // Without scrolling: the code panel's statuses and the plan cards are already visible.
     await expect(page.locator("[data-code-anim] .status").last()).toHaveCSS("opacity", "1");
     await expect(page.locator(".engage .card").first()).toHaveCSS("opacity", "1");
+  });
+
+  test("the hero offers the call and the demo", async ({ page }) => {
+    await page.goto("/");
+    const hero = page.locator("main section").first();
+    await expect(hero.getByRole("link", { name: "Book a free 30-minute call" })).toBeInViewport();
+    await expect(hero.getByRole("link", { name: "Try the 60-second demo" })).toHaveAttribute("href", "/demo/");
+  });
+
+  test("the hero and header fit every screen width", async ({ page }) => {
+    for (const width of [320, 360, 390, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/");
+      // The hero hides overflow, so check its contents instead of page scroll.
+      const right = await page
+        .locator("main section")
+        .first()
+        .locator("h1, p, a, figure")
+        .evaluateAll((els) => Math.max(...els.map((el) => el.getBoundingClientRect().right)));
+      expect(right, `hero at ${width}px`).toBeLessThanOrEqual(width);
+      const tallest = await page
+        .locator("header a:visible")
+        .evaluateAll((els) => Math.max(...els.map((el) => el.getBoundingClientRect().height)));
+      expect(tallest, `header links at ${width}px`).toBeLessThanOrEqual(44);
+    }
+  });
+
+  test("form fields don't trigger iOS zoom, and the message is optional", async ({ page, isMobile }) => {
+    await page.goto("/");
+    await expect(page.getByLabel("Anything we should know?")).not.toHaveAttribute("required");
+    test.skip(!isMobile, "Font size only matters on phones");
+    for (const id of ["cf-name", "cf-email", "cf-business", "cf-phone", "cf-message"]) {
+      await expect(page.locator(`#${id}`)).toHaveCSS("font-size", "16px");
+    }
   });
 
   test("FAQ answers expand", async ({ page }) => {

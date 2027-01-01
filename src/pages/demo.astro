@@ -34,8 +34,9 @@ const samples = [
   },
 ];
 
+// 16px on phones: iOS zooms the page when a smaller field gets focus.
 const field =
-  "w-full rounded-xl bg-bg px-4 py-3 text-sm text-fg ring-1 ring-line placeholder:text-subtle transition-shadow focus:ring-brand-soft focus:outline-none";
+  "w-full rounded-xl bg-bg px-4 py-3 text-base text-fg ring-1 ring-line sm:text-sm placeholder:text-subtle transition-shadow focus:ring-brand-soft focus:outline-none";
 const label = "mb-2 block text-sm text-muted";
 ---
 

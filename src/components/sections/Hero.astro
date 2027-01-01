@@ -9,28 +9,31 @@ import HeroPanel from "../HeroPanel.astro";
   <div class="glow absolute inset-0 -z-10" aria-hidden="true"></div>
   <div class="grid-bg absolute inset-0 -z-10" aria-hidden="true"></div>
 
-  <Container class="grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
+  <Container class="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
     <div>
       <p class="inline-flex items-center gap-2 rounded-full bg-surface px-3 py-1 font-mono text-xs text-muted ring-1 ring-line">
         <span class="size-1.5 rounded-full bg-brand"></span>
-        Automation for small businesses in {site.serviceArea}
+        Automation for small businesses
       </p>
 
       <h1 class="mt-6 text-4xl leading-[1.05] font-semibold sm:text-6xl">
-        <span class="text-brand-soft">Automate</span> the busywork. Keep the work that matters.
+        Every new lead gets a reply in <span class="text-brand-soft">seconds</span>. Your team takes it from there.
       </h1>
 
       <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-        We design, build, and support practical automation that fits the way your business already works, with your team
-        in control at every step.
+        We connect your website, inbox, and missed calls so every inquiry gets an instant reply you've approved and a
+        next step. Built for {site.serviceArea} contractors, live in about two weeks.
       </p>
 
       <div class="mt-9 flex flex-wrap gap-3">
-        <Button href={site.bookingHref}>Book a discovery call</Button>
-        <Button href="/#how-we-work" variant="secondary">
-          See how we work
+        <Button href={site.bookingHref}>Book a free 30-minute call</Button>
+        <Button href="/demo/" variant="secondary">
+          Try the 60-second demo
         </Button>
       </div>
+      <p class="mt-4 text-sm text-muted">
+        Free. No obligation. You'll talk to {site.founder.split(" ")[0]}, who builds it.
+      </p>
     </div>
 
     <HeroPanel />
